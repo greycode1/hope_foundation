@@ -1,0 +1,59 @@
+<% content_for :title, "My Donations — #{org_name}" %>
+
+<h1 class="text-3xl font-bold mb-8">My donations</h1>
+
+<% if @subscriptions.any? %>
+  <section class="mb-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-semibold">Monthly gifts</h2>
+      <%= button_to "Manage billing", billing_portal_path, method: :post, class: "text-sm bg-stone-900 text-white px-4 py-2 rounded-lg hover:bg-stone-800" %>
+    </div>
+    <div class="grid md:grid-cols-2 gap-4">
+      <% @subscriptions.each do |subscription| %>
+        <div class="bg-white rounded-xl border border-stone-200 p-5">
+          <p class="font-semibold"><%= subscription.campaign.title %></p>
+          <p class="text-emerald-700 font-medium mt-1"><%= format_money(subscription.amount_cents) %> / month</p>
+          <p class="text-sm text-stone-500 mt-2 capitalize">Status: <%= subscription.status %></p>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<% if @donations.any? %>
+  <div class="bg-white rounded-xl border border-stone-200 overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-stone-50 text-left">
+        <tr>
+          <th class="px-4 py-3 font-medium">Date</th>
+          <th class="px-4 py-3 font-medium">Campaign</th>
+          <th class="px-4 py-3 font-medium">Amount</th>
+          <th class="px-4 py-3 font-medium">Type</th>
+          <th class="px-4 py-3 font-medium">Status</th>
+          <th class="px-4 py-3 font-medium">Receipt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @donations.each do |donation| %>
+          <tr class="border-t border-stone-100">
+            <td class="px-4 py-3"><%= donation.created_at.strftime("%b %d, %Y") %></td>
+            <td class="px-4 py-3"><%= link_to donation.campaign.title, campaign_path(donation.campaign), class: "text-emerald-700 hover:underline" %></td>
+            <td class="px-4 py-3 font-medium"><%= format_money(donation.amount_cents) %></td>
+            <td class="px-4 py-3 capitalize"><%= donation.donation_type.humanize %></td>
+            <td class="px-4 py-3"><span class="capitalize"><%= donation.status %></span></td>
+            <td class="px-4 py-3">
+              <% if donation.receipt %>
+                <%= donation.receipt.receipt_number %>
+              <% else %>
+                —
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="text-stone-500">You haven't made any donations yet.</p>
+  <%= link_to "Browse campaigns", campaigns_path, class: "inline-block mt-4 text-emerald-700 font-medium hover:underline" %>
+<% end %>

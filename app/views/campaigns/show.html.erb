@@ -1,0 +1,25 @@
+<% content_for :title, "#{@campaign.title} — #{org_name}" %>
+
+<div class="grid lg:grid-cols-3 gap-10">
+  <div class="lg:col-span-2">
+    <% if @campaign.image.attached? %>
+      <%= image_tag @campaign.image, class: "w-full rounded-xl mb-6 max-h-96 object-cover" %>
+    <% end %>
+    <h1 class="text-3xl font-bold mb-4"><%= @campaign.title %></h1>
+    <p class="text-stone-600 leading-relaxed whitespace-pre-line"><%= @campaign.description %></p>
+    <div class="mt-8">
+      <div class="flex justify-between text-sm mb-2">
+        <span class="font-semibold text-emerald-700"><%= format_money(@campaign.raised_cents) %> raised</span>
+        <span class="text-stone-500"><%= @campaign.progress_percentage %>% of <%= format_money(@campaign.goal_cents) %> goal</span>
+      </div>
+      <div class="w-full bg-stone-200 rounded-full h-3">
+        <div class="bg-emerald-600 h-3 rounded-full" style="width: <%= @campaign.progress_percentage %>%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-stone-200 p-6 h-fit sticky top-6">
+    <h2 class="text-xl font-bold mb-4">Make a donation</h2>
+    <%= render "donations/form", campaign: @campaign, donation: @donation %>
+  </div>
+</div>

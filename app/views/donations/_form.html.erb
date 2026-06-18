@@ -1,0 +1,79 @@
+<%= form_with model: donation, url: campaign_donations_path(campaign), class: "space-y-4" do |f| %>
+  <% if donation.errors.any? %>
+    <div class="rounded-lg bg-red-50 text-red-800 px-4 py-3 text-sm border border-red-200">
+      <ul class="list-disc list-inside">
+        <% donation.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <label class="block text-sm font-medium mb-2">Gift type</label>
+    <div class="grid grid-cols-2 gap-2 mb-4">
+      <label class="border border-stone-300 rounded-lg py-2 px-3 text-sm font-medium text-center cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-700">
+        <%= f.radio_button :donation_type, "one_time", checked: donation.donation_type != "recurring", class: "sr-only" %>
+        One-time
+      </label>
+      <label class="border border-stone-300 rounded-lg py-2 px-3 text-sm font-medium text-center cursor-pointer has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:checked]:text-emerald-700">
+        <%= f.radio_button :donation_type, "recurring", checked: donation.donation_type == "recurring", class: "sr-only" %>
+        Monthly
+      </label>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :amount, "Amount (USD)", class: "block text-sm font-medium mb-2" %>
+    <div class="grid grid-cols-3 gap-2 mb-2">
+      <% [25, 50, 100, 250, 500, 1000].each do |amount| %>
+        <button type="button"
+                class="amount-preset border border-stone-300 rounded-lg py-2 text-sm font-medium hover:border-emerald-600 hover:text-emerald-700"
+                data-amount="<%= amount %>">
+          $<%= amount %>
+        </button>
+      <% end %>
+    </div>
+    <%= f.number_field :amount, min: 1, step: 0.01, required: true, placeholder: "Custom amount",
+          class: "w-full border border-stone-300 rounded-lg px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :donor_name, "Full name", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :donor_name, required: true,
+          value: (user_signed_in? ? current_user.name : donation.donor_name),
+          class: "w-full border border-stone-300 rounded-lg px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :donor_email, "Email", class: "block text-sm font-medium mb-1" %>
+    <%= f.email_field :donor_email, required: true,
+          value: (user_signed_in? ? current_user.email : donation.donor_email),
+          class: "w-full border border-stone-300 rounded-lg px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :dedication, "Dedication (optional)", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_area :dedication, rows: 2, placeholder: "In honor of...",
+          class: "w-full border border-stone-300 rounded-lg px-3 py-2" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= f.check_box :anonymous, class: "rounded border-stone-300" %>
+    <%= f.label :anonymous, "Give anonymously", class: "text-sm" %>
+  </div>
+
+  <%= f.submit "Donate securely", class: "w-full bg-emerald-600 text-white py-3 rounded-lg font-semibold hover:bg-emerald-700 cursor-pointer" %>
+  <p class="text-xs text-stone-400 text-center">Payments processed securely by Stripe</p>
+<% end %>
+
+<script>
+  document.querySelectorAll(".amount-preset").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.querySelector("#donation_amount");
+      if (input) input.value = button.dataset.amount;
+      document.querySelectorAll(".amount-preset").forEach((b) => b.classList.remove("border-emerald-600", "text-emerald-700", "bg-emerald-50"));
+      button.classList.add("border-emerald-600", "text-emerald-700", "bg-emerald-50");
+    });
+  });
+</script>

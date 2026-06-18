@@ -1,0 +1,11 @@
+donor:
+  email: donor@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Donor User
+  role: 0
+
+admin:
+  email: admin@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  name: Admin User
+  role: 1

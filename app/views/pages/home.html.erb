@@ -1,0 +1,36 @@
+<% content_for :title, org_name %>
+
+<section class="text-center mb-16">
+  <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-4">Give hope. Change lives.</h1>
+  <p class="text-lg text-stone-600 max-w-2xl mx-auto mb-8">
+    Support our active campaigns and help us make a lasting impact in communities that need it most.
+  </p>
+  <%= link_to "View campaigns", campaigns_path, class: "inline-block bg-emerald-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-700" %>
+</section>
+
+<section class="grid md:grid-cols-3 gap-6 mb-16">
+  <div class="bg-white rounded-xl border border-stone-200 p-6 text-center">
+    <p class="text-3xl font-bold text-emerald-700"><%= format_money(@total_raised) %></p>
+    <p class="text-stone-500 mt-1">Total raised</p>
+  </div>
+  <div class="bg-white rounded-xl border border-stone-200 p-6 text-center">
+    <p class="text-3xl font-bold text-emerald-700"><%= @donor_count %></p>
+    <p class="text-stone-500 mt-1">Generous donors</p>
+  </div>
+  <div class="bg-white rounded-xl border border-stone-200 p-6 text-center">
+    <p class="text-3xl font-bold text-emerald-700"><%= @campaigns.size %></p>
+    <p class="text-stone-500 mt-1">Active campaigns</p>
+  </div>
+</section>
+
+<section>
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold">Featured campaigns</h2>
+    <%= link_to "See all", campaigns_path, class: "text-emerald-700 font-medium hover:underline" %>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @campaigns.each do |campaign| %>
+      <%= render "campaigns/card", campaign: campaign %>
+    <% end %>
+  </div>
+</section>

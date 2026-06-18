@@ -1,0 +1,17 @@
+Thank you for your donation
+
+Dear <%= @donation.donor_name %>,
+
+Thank you for your generous gift of <%= number_to_currency(@donation.amount_cents / 100.0) %> to support <%= @campaign.title %>.
+
+Receipt
+-------
+Receipt number: <%= @receipt.receipt_number %>
+Date: <%= @receipt.issued_at.strftime("%B %d, %Y") %>
+Organization: <%= ENV.fetch("ORG_LEGAL_NAME", "Hope Foundation") %>
+<% if ENV["ORG_EIN"].present? %>EIN: <%= ENV["ORG_EIN"] %><% end %>
+
+No goods or services were provided in exchange for this contribution.
+
+With gratitude,
+<%= ENV.fetch("ORG_LEGAL_NAME", "Hope Foundation") %>

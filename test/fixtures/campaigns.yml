@@ -1,0 +1,13 @@
+active_campaign:
+  title: Test Campaign
+  slug: test-campaign
+  description: A test campaign for donations.
+  goal_cents: 1000000
+  status: 1
+
+draft_campaign:
+  title: Draft Campaign
+  slug: draft-campaign
+  description: Not yet published.
+  goal_cents: 500000
+  status: 0

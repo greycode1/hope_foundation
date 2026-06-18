@@ -1,0 +1,17 @@
+<% content_for :title, "Thank you — #{org_name}" %>
+
+<div class="max-w-lg mx-auto text-center">
+  <div class="bg-emerald-100 text-emerald-800 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">✓</div>
+  <h1 class="text-3xl font-bold mb-4">Thank you for your gift!</h1>
+  <% if @donation.succeeded? %>
+    <p class="text-stone-600 mb-2">Your donation of <strong><%= format_money(@donation.amount_cents) %></strong> to <strong><%= @donation.campaign.title %></strong> was successful.</p>
+    <% if @donation.receipt %>
+      <p class="text-stone-500 text-sm mb-6">Receipt <strong><%= @donation.receipt.receipt_number %></strong> has been emailed to <%= @donation.donor_email %>.</p>
+    <% else %>
+      <p class="text-stone-500 text-sm mb-6">Your receipt will be emailed shortly once payment is confirmed.</p>
+    <% end %>
+  <% else %>
+    <p class="text-stone-600 mb-6">Your payment is being processed. You'll receive a receipt by email once it's confirmed.</p>
+  <% end %>
+  <%= link_to "Back to campaigns", campaigns_path, class: "text-emerald-700 font-medium hover:underline" %>
+</div>

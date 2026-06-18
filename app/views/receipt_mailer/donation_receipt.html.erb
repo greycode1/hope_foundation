@@ -1,0 +1,22 @@
+<h1>Thank you for your donation</h1>
+
+<p>Dear <%= @donation.donor_name %>,</p>
+
+<p>
+  Thank you for your generous gift of <strong><%= number_to_currency(@donation.amount_cents / 100.0) %></strong>
+  to support <strong><%= @campaign.title %></strong>.
+</p>
+
+<h2>Receipt</h2>
+<ul>
+  <li><strong>Receipt number:</strong> <%= @receipt.receipt_number %></li>
+  <li><strong>Date:</strong> <%= @receipt.issued_at.strftime("%B %d, %Y") %></li>
+  <li><strong>Organization:</strong> <%= ENV.fetch("ORG_LEGAL_NAME", "Hope Foundation") %></li>
+  <% if ENV["ORG_EIN"].present? %>
+    <li><strong>EIN:</strong> <%= ENV["ORG_EIN"] %></li>
+  <% end %>
+</ul>
+
+<p>No goods or services were provided in exchange for this contribution.</p>
+
+<p>With gratitude,<br><%= ENV.fetch("ORG_LEGAL_NAME", "Hope Foundation") %></p>

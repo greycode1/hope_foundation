@@ -1,0 +1,30 @@
+<% content_for :page_title, "Donations" %>
+
+<div class="bg-white rounded-xl border border-stone-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-stone-50 text-left">
+      <tr>
+        <th class="px-4 py-3">Donor</th>
+        <th class="px-4 py-3">Email</th>
+        <th class="px-4 py-3">Campaign</th>
+        <th class="px-4 py-3">Amount</th>
+        <th class="px-4 py-3">Status</th>
+        <th class="px-4 py-3">Receipt</th>
+        <th class="px-4 py-3">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @donations.each do |donation| %>
+        <tr class="border-t border-stone-100">
+          <td class="px-4 py-3"><%= donation.display_donor_name %></td>
+          <td class="px-4 py-3"><%= donation.donor_email %></td>
+          <td class="px-4 py-3"><%= donation.campaign.title %></td>
+          <td class="px-4 py-3 font-medium"><%= format_money(donation.amount_cents) %></td>
+          <td class="px-4 py-3 capitalize"><%= donation.status %></td>
+          <td class="px-4 py-3"><%= donation.receipt&.receipt_number || "—" %></td>
+          <td class="px-4 py-3"><%= donation.created_at.strftime("%b %d, %Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

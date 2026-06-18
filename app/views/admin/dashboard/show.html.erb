@@ -1,0 +1,42 @@
+<% content_for :page_title, "Dashboard" %>
+
+<div class="grid md:grid-cols-3 gap-6 mb-10">
+  <div class="bg-white rounded-xl border border-stone-200 p-6">
+    <p class="text-sm text-stone-500">Total raised</p>
+    <p class="text-3xl font-bold text-emerald-700 mt-1"><%= format_money(@total_raised) %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-stone-200 p-6">
+    <p class="text-sm text-stone-500">Donations</p>
+    <p class="text-3xl font-bold mt-1"><%= @donation_count %></p>
+  </div>
+  <div class="bg-white rounded-xl border border-stone-200 p-6">
+    <p class="text-sm text-stone-500">Active campaigns</p>
+    <p class="text-3xl font-bold mt-1"><%= @active_campaigns %></p>
+  </div>
+</div>
+
+<h2 class="text-lg font-semibold mb-4">Recent donations</h2>
+<div class="bg-white rounded-xl border border-stone-200 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-stone-50 text-left">
+      <tr>
+        <th class="px-4 py-3">Donor</th>
+        <th class="px-4 py-3">Campaign</th>
+        <th class="px-4 py-3">Amount</th>
+        <th class="px-4 py-3">Status</th>
+        <th class="px-4 py-3">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_donations.each do |donation| %>
+        <tr class="border-t border-stone-100">
+          <td class="px-4 py-3"><%= donation.display_donor_name %></td>
+          <td class="px-4 py-3"><%= donation.campaign.title %></td>
+          <td class="px-4 py-3 font-medium"><%= format_money(donation.amount_cents) %></td>
+          <td class="px-4 py-3 capitalize"><%= donation.status %></td>
+          <td class="px-4 py-3"><%= donation.created_at.strftime("%b %d, %Y") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

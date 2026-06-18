@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin — <%= org_name %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-stone-100 text-stone-900 min-h-screen">
+    <div class="flex min-h-screen">
+      <aside class="w-64 bg-stone-900 text-stone-100 p-6">
+        <p class="text-lg font-bold mb-8">Admin</p>
+        <nav class="space-y-2 text-sm">
+          <%= link_to "Dashboard", admin_root_path, class: "block py-2 px-3 rounded hover:bg-stone-800" %>
+          <%= link_to "Campaigns", admin_campaigns_path, class: "block py-2 px-3 rounded hover:bg-stone-800" %>
+          <%= link_to "Donations", admin_donations_path, class: "block py-2 px-3 rounded hover:bg-stone-800" %>
+          <%= link_to "View site", root_path, class: "block py-2 px-3 rounded hover:bg-stone-800 mt-8" %>
+        </nav>
+      </aside>
+      <div class="flex-1">
+        <header class="bg-white border-b border-stone-200 px-8 py-4 flex justify-between items-center">
+          <h1 class="text-lg font-semibold"><%= content_for(:page_title) || "Dashboard" %></h1>
+          <span class="text-sm text-stone-500"><%= current_user.email %></span>
+        </header>
+        <% if notice.present? %>
+          <div class="mx-8 mt-4 rounded-lg bg-emerald-50 text-emerald-800 px-4 py-3 border border-emerald-200"><%= notice %></div>
+        <% end %>
+        <main class="p-8">
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
